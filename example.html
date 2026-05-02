@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySphere AI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#4f46e5,#7c3aed,#2563eb);
+overflow:hidden;
+}
+body::before,body::after{
+content:'';
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,0.08);
+animation:pulse 4s infinite;
+}
+body::before{width:300px;height:300px;top:30px;left:30px;}
+body::after{width:400px;height:400px;bottom:30px;right:30px;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
+.phone{
+width:360px;
+height:740px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
+border-radius:40px;
+padding:30px;
+color:white;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+position:relative;
+overflow:hidden;
+}
+.icon{
+font-size:70px;
+text-align:center;
+animation:float 2s infinite;
+margin-top:20px;
+}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.mini{
+text-align:center;
+font-size:12px;
+letter-spacing:2px;
+margin-top:10px;
+opacity:0.8;
+}
+h1{
+text-align:center;
+margin-top:40px;
+font-size:34px;
+}
+p{
+text-align:center;
+margin-top:20px;
+line-height:1.7;
+opacity:0.9;
+padding:0 10px;
+}
+.cards div,.payment div{
+background:rgba(255,255,255,0.15);
+padding:15px;
+border-radius:18px;
+margin-top:12px;
+text-align:center;
+}
+.scanbar{
+width:100%;
+height:10px;
+background:rgba(255,255,255,0.2);
+border-radius:20px;
+margin-top:30px;
+overflow:hidden;
+}
+.scanfill{
+height:100%;
+width:92%;
+background:white;
+animation:scan 2s infinite;
+}
+@keyframes scan{0%{width:0;}100%{width:92%;}}
+.progress{
+display:flex;
+justify-content:center;
+gap:8px;
+margin-top:40px;
+}
+.dot{
+height:8px;width:8px;border-radius:50%;background:rgba(255,255,255,0.4);
+}
+.active{width:30px;border-radius:20px;background:white;}
+button{
+width:100%;
+padding:16px;
+border:none;
+border-radius:18px;
+margin-top:30px;
+font-size:18px;
+font-weight:bold;
+color:#4338ca;
+cursor:pointer;
+}
+.success{
+text-align:center;
+font-size:50px;
+margin-top:30px;
+animation:bounce 1s infinite;
+}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="icon" id="icon">🧠</div>
+<div class="mini" id="mini">Smart Study • AI Notes • Exam Success</div>
+<h1 id="title">StudySphere AI</h1>
+<p id="subtitle">Your Personal AI-Powered Exam Success Partner</p>
+<div id="extra"></div>
+<div class="progress" id="progress"></div>
+<button onclick="nextScreen()" id="btn">Get Started</button>
+</div>
+
+<script>
+const screens=[
+{icon:'🧠',mini:'Smart Study • AI Notes • Exam Success',title:'StudySphere AI',subtitle:'Your Personal AI-Powered Exam Success Partner',button:'Get Started'},
+{icon:'📡',mini:'Deep Learning Scanner Activated',title:'AI Scanning Your Files',subtitle:'Watch StudySphere instantly scan lectures and notes into smart content.',button:'Continue',scan:true},
+{icon:'📄',mini:'AI scans every page in seconds',title:'Upload & Summarize',subtitle:'Drop your PDFs and notes. Our AI transforms them into easy summaries.',button:'Next'},
+{icon:'📝',mini:'Memory optimized revision engine',title:'Smart Quizzes',subtitle:'Generate flashcards, MCQs, and revision games automatically.',button:'Next'},
+{icon:'🤖',mini:'Like having a personal teacher',title:'24/7 AI Tutor',subtitle:'Ask our AI tutor and get private explanations instantly.',button:'Next'},
+{icon:'💎',mini:'Best Value for Serious Students',title:'Go Premium Today',subtitle:'Unlock all premium tools and dominate your next exam.',button:'Subscribe Now',pricing:true},
+{icon:'💳',mini:'Encrypted payment gateway',title:'Secure Checkout',subtitle:'Confirm your subscription and begin your AI-powered journey.',button:'Pay $7.99',payment:true},
+{icon:'🎉',mini:'Premium Access Activated',title:'Payment Successful!',subtitle:'Welcome to the premium community. Your exam success journey starts now.',button:'Done',success:true}
+];
+let current=0;
+function render(){
+let s=screens[current];
+document.getElementById('icon').innerHTML=s.icon;
+document.getElementById('mini').innerHTML=s.mini;
+document.getElementById('title').innerHTML=s.title;
+document.getElementById('subtitle').innerHTML=s.subtitle;
+document.getElementById('btn').innerHTML=s.button;
+let extra='';
+if(s.scan){extra=`<div class='scanbar'><div class='scanfill'></div></div><p>Scanning documents...92%</p>`;}
+if(s.pricing){extra=`<div class='cards'><div>Monthly Premium — $7.99</div><div>Semester Plan — $19.99</div><div>Exam Booster — $9.99</div></div>`;}
+if(s.payment){extra=`<div class='payment'><div>Cardholder Name: Yara Ahmed</div><div>•••• •••• •••• 2048</div><div>Expiry: 08/29 CVV: ***</div></div>`;}
+if(s.success){extra=`<div class='success'>✨🎊✨</div>`;}
+document.getElementById('extra').innerHTML=extra;
+let prog='';
+for(let i=0;i<screens.length;i++) prog+=`<div class='dot ${i==current?'active':''}'></div>`;
+document.getElementById('progress').innerHTML=prog;
+}
+function nextScreen(){if(current<screens.length-1){current++;render();}}
+render();
+</script>
+</body>
+</html>
